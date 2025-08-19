@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аэротруба в Москве | Полеты в аэродинамической трубе</title>
+  <meta name="description" content="Испытайте незабываемое чувство свободного полёта в аэродинамической трубе в Москве. Онлайн-бронирование, лучшие цены, реальные фото и видео." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="overlay"></div>
+    <div class="container">
+      <h1>Полёт в аэротрубе&nbsp;— мечта, ставшая реальностью!</h1>
+      <p class="subtitle">Почувствуйте свободное падение без парашюта и самолёта</p>
+      <a href="#booking" class="btn btn-primary">Забронировать полёт</a>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="about container section">
+    <h2>Что такое аэротруба?</h2>
+    <p>
+      Аэротруба — это вертикальный аэродинамический комплекс, создающий мощный
+      поток воздуха, который поднимает человека в воздух, имитируя свободное
+      падение. Это безопасное и захватывающее развлечение подходит как детям,
+      так и взрослым. Инструкторы контролируют полёт, помогая новичкам
+      рассчитать позу и баланс.
+    </p>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery section">
+    <h2 class="container">Реальные фото наших гостей</h2>
+    <div class="gallery-grid container">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60" alt="Гость в аэротрубе 1" />
+      <img src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=800&q=60" alt="Гость в аэротрубе 2" />
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=60" alt="Гость в аэротрубе 3" />
+      <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=800&q=60" alt="Гость в аэротрубе 4" />
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section id="video" class="video-section section">
+    <h2 class="container">Посмотрите, как это выглядит</h2>
+    <div class="video-wrapper container">
+      <iframe width="100%" height="480" src="https://www.youtube.com/embed/PbcctWbC8Q0" title="Полет в аэротрубе" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing section container">
+    <h2>Пакеты и цены</h2>
+    <div class="pricing-cards">
+      <div class="card">
+        <h3>Стандарт</h3>
+        <p class="price">2 минуты / 2 500 ₽</p>
+        <ul>
+          <li>Инструктаж</li>
+          <li>Аренда экипировки</li>
+          <li>1 полёт (2 минуты)</li>
+        </ul>
+        <a href="#booking" class="btn btn-secondary">Забронировать</a>
+      </div>
+      <div class="card popular">
+        <h3>Экстрим</h3>
+        <p class="price">5 минут / 5 500 ₽</p>
+        <ul>
+          <li>Инструктаж</li>
+          <li>Аренда экипировки</li>
+          <li>2 полёта (по 2.5 мин.)</li>
+          <li>Фото и видео съёмка</li>
+        </ul>
+        <a href="#booking" class="btn btn-primary">Забронировать</a>
+      </div>
+      <div class="card">
+        <h3>Подарочный сертификат</h3>
+        <p class="price">От 2 500 ₽</p>
+        <ul>
+          <li>Любое время</li>
+          <li>Персональный дизайн</li>
+          <li>Срок действия 12 месяцев</li>
+        </ul>
+        <a href="#booking" class="btn btn-secondary">Купить</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking section">
+    <div class="container">
+      <h2>Онлайн-бронирование</h2>
+      <form id="bookingForm" class="booking-form">
+        <div class="form-group">
+          <label for="name">Имя</label>
+          <input type="text" id="name" required placeholder="Ваше имя" />
+        </div>
+        <div class="form-group">
+          <label for="date">Дата</label>
+          <input type="date" id="date" required />
+        </div>
+        <div class="form-group">
+          <label for="people">Количество участников</label>
+          <input type="number" id="people" min="1" max="10" value="1" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Дополнительная информация</label>
+          <textarea id="message" rows="3" placeholder="Ваши пожелания"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить заявку в WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Аэротруба в Москве. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
