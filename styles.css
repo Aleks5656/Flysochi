@@ -1,3 +1,164 @@
+:root {
+  --bg: #0b0f1a;
+  --panel: #121829;
+  --muted: #0f1424;
+  --text: #e6ecff;
+  --sub: #a9b0c3;
+  --primary: #4f7cff;
+  --primary-600: #3c65e6;
+  --accent: #00d4ff;
+  --ok: #31c48d;
+  --danger: #ef4444;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: linear-gradient(180deg, #0b0f1a, #0a0e19 40%, #0b0f1a 100%);
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: saturate(1.3) blur(10px);
+  background: rgba(11, 15, 26, 0.7);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+.logo {
+  font-family: Montserrat, Inter, Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+}
+.nav { display: flex; gap: 18px; align-items: center; }
+.nav a {
+  color: var(--sub);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color .2s ease;
+}
+.nav a:hover { color: #fff; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: .2px;
+  transition: transform .08s ease, background .2s ease, border-color .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--primary); border-color: var(--primary); }
+.btn--primary:hover { background: var(--primary-600); border-color: var(--primary-600); }
+.btn--ghost { background: transparent; }
+.btn--sm { padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+
+.section { padding: 64px 0; }
+.section-muted { background: var(--muted); border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.04); }
+.section h2 { font-family: Montserrat, Inter, Arial, sans-serif; font-size: 32px; margin: 0 0 12px; }
+.section-lead { color: var(--sub); margin: 0 0 24px; }
+
+.hero { position: relative; padding: 96px 0 72px; overflow: clip; }
+.hero-inner { position: relative; z-index: 1; text-align: center; }
+.hero-badge { display: inline-block; padding: 8px 12px; background: rgba(255,255,255,.06); color: var(--sub); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; font-size: 14px; margin-bottom: 16px; }
+.hero-title { font-family: Montserrat, Inter, Arial, sans-serif; font-size: clamp(36px, 5vw, 56px); margin: 0 0 10px; letter-spacing: .3px; }
+.hero-subtitle { color: var(--sub); margin: 0 auto 22px; max-width: 760px; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(1200px 600px at 80% -10%, rgba(79,124,255,.28), transparent 60%), url('https://source.unsplash.com/1600x900/?indoor%20skydiving,wind%20tunnel') center / cover no-repeat; opacity: .35; filter: saturate(1.2) contrast(1.05); }
+
+.grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.about-card { background: var(--panel); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+.list-check { padding-left: 0; list-style: none; }
+.list-check li { margin: 10px 0; padding-left: 28px; position: relative; }
+.list-check li:before { content: ""; position: absolute; left: 0; top: 7px; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--ok), var(--accent)); box-shadow: 0 0 0 3px rgba(49,196,141,.15); }
+.steps { padding-left: 0; list-style: none; counter-reset: st; }
+.steps li { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.steps li span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: rgba(79,124,255,.16); color: #cfe0ff; font-weight: 700; border: 1px solid rgba(79,124,255,.28); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+@media (max-width: 1000px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+.gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255,255,255,.06); box-shadow: var(--shadow); }
+
+.video-wrap { position: relative; width: 100%; max-width: 960px; margin: 0 auto; }
+.video-wrap::before { content: ""; display: block; padding-top: 56.25%; }
+.video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 16px; box-shadow: var(--shadow); }
+
+.prices-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .prices-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .prices-grid { grid-template-columns: 1fr; } }
+.price-card { background: var(--panel); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 20px; position: relative; box-shadow: var(--shadow); }
+.price-card--popular { border-color: rgba(79,124,255,.6); box-shadow: 0 8px 30px rgba(79,124,255,.25); }
+.price-card .label { position: absolute; top: -12px; right: 12px; background: var(--primary); color: #fff; padding: 6px 10px; border-radius: 999px; font-weight: 800; letter-spacing: .2px; font-size: 12px; }
+.price-card h3 { margin: 0 0 6px; font-size: 20px; font-family: Montserrat, Inter, Arial, sans-serif; }
+.price-card .minutes { color: var(--sub); margin: 0 0 12px; }
+.price-card .price { font-size: 28px; font-weight: 800; letter-spacing: .3px; margin: 0 0 8px; }
+.price-card .note { color: var(--sub); margin: 0; }
+
+.form { width: min(760px, 100%); margin: 0 auto; }
+.form-row { display: flex; flex-direction: column; margin-bottom: 14px; }
+.form-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .form-row.two { grid-template-columns: 1fr; } }
+.form-row label { color: #cfd6ea; margin-bottom: 6px; font-weight: 600; }
+.form-row input, .form-row select, .form-row textarea {
+  background: #0e1426;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: rgba(79,124,255,.6); box-shadow: 0 0 0 3px rgba(79,124,255,.18); }
+.checkers { display: flex; gap: 14px; flex-wrap: wrap; }
+.checkbox { display: inline-flex; align-items: center; gap: 8px; color: #cfd6ea; }
+.form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tiny { color: var(--sub); font-size: 12px; }
+
+.contact-card { background: var(--panel); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+.contacts { list-style: none; padding: 0; margin: 0 0 12px; }
+.contacts li { margin: 10px 0; color: #cfd6ea; }
+.map-wrap { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.06); box-shadow: var(--shadow); }
+.map-wrap iframe { width: 100%; height: 260px; border: 0; }
+
+.site-footer { border-top: 1px solid rgba(255,255,255,.06); background: rgba(11,15,26,.9); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; color: var(--sub); font-size: 14px; }
+@media (max-width: 640px) { .footer-inner { flex-direction: column; text-align: center; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
